@@ -6,7 +6,10 @@ classdef CMOMT8 < Problem
 %   title    = {Evolutionary Competitive Multiobjective Multitasking: One-Pass Optimization of Heterogeneous Pareto Solutions},
 %   author   = {Li, Yanchi and Wu, Xinyi and Gong, Wenyin and Xu, Meng and Wang, Yubo and Gu, Qiong},
 %   journal  = {IEEE Transactions on Evolutionary Computation},
-%   year     = {2024},
+%   year     = {2025},
+%   volume   = {29},
+%   number   = {6},
+%   pages    = {2757-2770},
 %   doi      = {10.1109/TEVC.2024.3524508},
 % }
 %--------------------------------------------------------------------------
@@ -14,9 +17,9 @@ classdef CMOMT8 < Problem
 %------------------------------- Copyright --------------------------------
 % Copyright (c) Yanchi Li. You are free to use the MToP for research
 % purposes. All publications which use this platform should acknowledge
-% the use of "MToP" or "MTO-Platform" and cite as "Y. Li, W. Gong, F. Ming,
-% T. Zhang, S. Li, and Q. Gu, MToP: A MATLAB Optimization Platform for
-% Evolutionary Multitasking, 2023, arXiv:2312.08134"
+% the use of MToP and cite as "Y. Li, W. Gong, T. Zhang, F. Ming,
+% S. Li, Q. Gu, and Y.-S. Ong, MToP: A MATLAB Benchmarking Platform for
+% Evolutionary Multitasking, ACM Trans. Evol. Learn. Optim., 2026"
 %--------------------------------------------------------------------------
 
 methods
@@ -58,15 +61,15 @@ methods
 
     function optimum = getOptimum(Prob)
         N = 10000; M = 2;
-        optimum{1} = UniformPoint(N, M);
+        optimum{1} = generateUniformPoints(N, M);
         optimum{1} = optimum{1} ./ repmat(sqrt(sum(optimum{1}.^2, 2)), 1, M);
         optimum{1} = optimum{1} .* repmat([8, 5], N, 1) + repmat([3, 0], N, 1);
 
-        optimum{2} = UniformPoint(N, M);
+        optimum{2} = generateUniformPoints(N, M);
         optimum{2} = optimum{2} ./ repmat(sqrt(sum(optimum{2}.^2, 2)), 1, M);
         optimum{2} = optimum{2} .* repmat([5, 5], N, 1) + repmat([2, 2], N, 1);
 
-        optimum{3} = UniformPoint(N, M);
+        optimum{3} = generateUniformPoints(N, M);
         optimum{3} = optimum{3} ./ repmat(sqrt(sum(optimum{3}.^2, 2)), 1, M);
         optimum{3} = optimum{3} .* repmat([5, 8], N, 1) + repmat([0, 3], N, 1);
     end
